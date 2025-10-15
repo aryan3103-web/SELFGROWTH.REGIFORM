@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simplified Registration Form with QR Code Payment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #87CEEB 0%, #228B22 100%);
+            background-size: cover;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+
+        form {
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="tel"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        img.qr-code {
+            width: 100%;
+            max-width: 200px;
+            display: block;
+            margin: 10px auto;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .error {
+            color: red;
+            font-size: 12px;
+            margin-top: -10px;
+            margin-bottom: 10px;
+        }
+
+        .info {
+            font-size: 12px;
+            color: #666;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        #paymentSection {
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <form id="registrationForm">
+        <h2>Registration Form</h2>
+        <p class="info">
+            Scan or tap the QR code below to pay ₹49 to <strong>TIWARI ARYAN SACHIN MANISHA</strong>.<br>
+            UPI ID: <code>18yannst-1@oksbi</code>
+        </p>
+
+        <!-- Clickable QR Code -->
+        <a href="upi://pay?pa=18yannst-1@oksbi&pn=TIWARI%20ARYAN%20SACHIN%20MANISHA&aid=uGICAgKCkvb_DbA">
+            <img class="qr-code" src="upi://pay?pa=18yannst-1@oksbi&pn=TIWARI%20ARYAN%20SACHIN%20MANISHA&aid=uGICAgKCkvb_DbA alt="Click or scan to pay ₹49">
+        </a>
+
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required placeholder="Enter your name">
+        <span id="nameError" class="error"></span>
+
+        <label for="city">City Name:</label>
+        <input type="text" id="city" name="city" required placeholder="Enter your city">
+        <span id="cityError" class="error"></span>
+
+        <label for="county">County Name:</label>
+        <input type="text" id="county" name="county" required placeholder="Enter your county">
+        <span id="countyError" class="error"></span>
+
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number">
+        <span id="phoneError" class="error"></span>
+
+        <button type="submit" id="submitFormBtn">Submit and Proceed After Payment</button>
+
+        <div id="paymentSection" style="display: none;">
+            <p class="info">Payment completed via QR code? Enter any receipt details or notes (optional):</p>
+            <input type="text" id="receiptDetails" name="receiptDetails" placeholder="Enter receipt number or notes">
+            <span id="receiptError" class="error"></span>
+            <button type="button" id="confirmPaymentBtn">Confirm and Proceed to WhatsApp</button>
+        </div>
+    </form>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const nameInput = document.getElementById('name').value.trim();
+            const cityInput = document.getElementById('city').value.trim();
+            const countyInput = document.getElementById('county').value.trim();
+            const phoneInput = document.getElementById('phone').value.trim();
+
+            const nameError = document.getElementById('nameError');
+            const cityError = document.getElementById('cityError');
+            const countyError = document.getElementById('countyError');
+            const phoneError = document.getElementById('phoneError');
+
+            if (nameInput === '') { nameError.textContent = 'Name is required.'; return; } else nameError.textContent = '';
+            if (cityInput === '') { cityError.textContent = 'City is required.'; return; } else cityError.textContent = '';
+            if (countyInput === '') { countyError.textContent = 'County is required.'; return; } else countyError.textContent = '';
+            if (phoneInput === '') { phoneError.textContent = 'Phone number is required.'; return; } else phoneError.textContent = '';
+
+            document.getElementById('paymentSection').style.display = 'block';
+            document.getElementById('submitFormBtn').style.display = 'none';
+        });
+
+        document.getElementById('confirmPaymentBtn').addEventListener('click', function() {
+            const receiptDetails = document.getElementById('receiptDetails').value.trim();
+            const receiptError = document.getElementById('receiptError');
+
+            if (receiptDetails === '') {
+                receiptError.textContent = 'Please enter receipt details or confirm payment.';
+                return;
+            } else {
+                receiptError.textContent = '';
+            }
+
+            const phoneNumber = '918169134592';  // Your WhatsApp number
+            const nameInput = document.getElementById('name').value.trim();
+            const cityInput = document.getElementById('city').value.trim();
+            const countyInput = document.getElementById('county').value.trim();
+            const phoneInput = document.getElementById('phone').value.trim();
+
+            const message = `Hi, can I get the PDF for self-growth? My name is ${nameInput}, city is ${cityInput}, county is ${countyInput}, phone number is ${phoneInput}. Payment of ₹49 made via UPI to 18yannst-1@oksbi. Receipt: ${receiptDetails}. Please confirm.`;
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            window.open(whatsappURL, '_blank');
+        });
+    </script>
+</body>
+</html>
